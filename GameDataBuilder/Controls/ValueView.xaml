@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Grid
+    x:Class="GameDataBuilder.Controls.ValueView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GameDataBuilder.Controls"
+    xmlns:ef="using:EFModeling.EntityProperties.FluentAPI.Required"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    MinWidth="150">
+    <StackPanel Orientation="Vertical" MinWidth="150">
+        <StackPanel Orientation="Horizontal" MinWidth="150">
+            <TextBlock
+                Text="Value:"/>
+            <NumberBox
+                x:Name="TxtBox_Value"
+                Value="1"
+                SpinButtonPlacementMode="Compact"
+                SmallChange="1"
+                LargeChange="10" 
+                ToolTipService.ToolTip="Tracked Value"
+                LostFocus="TxtBox_AttributeValue_InputFinished"
+                KeyDown="TxtBox_AttributeValue_KeyDown" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" MinWidth="150">
+            <NumberBox
+                x:Name="TxtBox_MaxValue"
+                Header="Max"
+                Value="1"
+                SpinButtonPlacementMode="Compact"
+                SmallChange="1"
+                LargeChange="10" 
+                ToolTipService.ToolTip="Maximum allowed value"
+                LostFocus="TxtBox_AttributeValue_InputFinished"
+                KeyDown="TxtBox_AttributeValue_KeyDown"/>
+            <NumberBox
+                x:Name="TxtBox_MaxValueMult"
+                Header="Max Mult"
+                Value="1"
+                SpinButtonPlacementMode="Compact"
+                SmallChange="0.01"
+                LargeChange="0.1" 
+                ToolTipService.ToolTip="Multiplier applied to the Max Value"
+                LostFocus="TxtBox_AttributeValue_InputFinished"
+                KeyDown="TxtBox_AttributeValue_KeyDown"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" MinWidth="150">
+            <NumberBox
+                x:Name="TxtBox_GainMult"
+                Header="Gain Mult"
+                Value="1"
+                SpinButtonPlacementMode="Compact"
+                SmallChange="0.01"
+                LargeChange="0.1" 
+                ToolTipService.ToolTip="Multiplier applied to all gains of value"
+                LostFocus="TxtBox_AttributeValue_InputFinished"
+                KeyDown="TxtBox_AttributeValue_KeyDown"/>
+            <NumberBox
+                x:Name="TxtBox_LossMult"
+                Header="Loss Mult"
+                Value="1"
+                SpinButtonPlacementMode="Compact"
+                SmallChange="0.01"
+                LargeChange="0.1" 
+                ToolTipService.ToolTip="Multiplier applied to all losses of value"
+                LostFocus="TxtBox_AttributeValue_InputFinished"
+                KeyDown="TxtBox_AttributeValue_KeyDown"/>
+        </StackPanel>
+    </StackPanel>
+</Grid>

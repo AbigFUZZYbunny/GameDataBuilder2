@@ -1,0 +1,194 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Documents\\GameDataBuilder\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|e:\\documents\\gamedatabuilder\\gamedatabuilder\\views\\attributesview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|solutionrelative:gamedatabuilder\\views\\attributesview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|e:\\documents\\gamedatabuilder\\gamedatabuilder\\pages\\attributespage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|solutionrelative:gamedatabuilder\\pages\\attributespage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|e:\\documents\\gamedatabuilder\\gamedatabuilder\\pages\\attributespage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|solutionrelative:gamedatabuilder\\pages\\attributespage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|e:\\documents\\gamedatabuilder\\gamedatabuilder\\controls\\searchfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|solutionrelative:gamedatabuilder\\controls\\searchfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|e:\\documents\\gamedatabuilder\\gamedatabuilder\\views\\mainview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|solutionrelative:gamedatabuilder\\views\\mainview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|e:\\documents\\gamedatabuilder\\gamedatabuilder\\models\\datamodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|solutionrelative:gamedatabuilder\\models\\datamodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|e:\\documents\\gamedatabuilder\\gamedatabuilder\\pages\\attributedetailpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|solutionrelative:gamedatabuilder\\pages\\attributedetailpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|e:\\documents\\gamedatabuilder\\gamedatabuilder\\views\\attributedetailview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|solutionrelative:gamedatabuilder\\views\\attributedetailview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|e:\\documents\\gamedatabuilder\\gamedatabuilder\\pages\\attributedetailpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|solutionrelative:gamedatabuilder\\pages\\attributedetailpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|e:\\documents\\gamedatabuilder\\gamedatabuilder\\views\\attributetrackview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{565B65B6-678A-4EB8-8A3B-E9ADF04BA0E7}|GameDataBuilder\\GameDataBuilder.csproj|solutionrelative:gamedatabuilder\\views\\attributetrackview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 139,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DataModels.cs",
+              "DocumentMoniker": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Models\\DataModels.cs",
+              "RelativeDocumentMoniker": "GameDataBuilder\\Models\\DataModels.cs",
+              "ToolTip": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Models\\DataModels.cs",
+              "RelativeToolTip": "GameDataBuilder\\Models\\DataModels.cs",
+              "ViewState": "AgIAAIkAAAAAAAAAAAA0wJgAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T03:14:17.279Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AttributeDetailView.cs",
+              "DocumentMoniker": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Views\\AttributeDetailView.cs",
+              "RelativeDocumentMoniker": "GameDataBuilder\\Views\\AttributeDetailView.cs",
+              "ToolTip": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Views\\AttributeDetailView.cs",
+              "RelativeToolTip": "GameDataBuilder\\Views\\AttributeDetailView.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAcwGIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T02:08:11.075Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AttributeDetailPage.xaml.cs",
+              "DocumentMoniker": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Pages\\AttributeDetailPage.xaml.cs",
+              "RelativeDocumentMoniker": "GameDataBuilder\\Pages\\AttributeDetailPage.xaml.cs",
+              "ToolTip": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Pages\\AttributeDetailPage.xaml.cs",
+              "RelativeToolTip": "GameDataBuilder\\Pages\\AttributeDetailPage.xaml.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAAB8AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-03T15:49:32.603Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AttributesPage.xaml.cs",
+              "DocumentMoniker": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Pages\\AttributesPage.xaml.cs",
+              "RelativeDocumentMoniker": "GameDataBuilder\\Pages\\AttributesPage.xaml.cs",
+              "ToolTip": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Pages\\AttributesPage.xaml.cs",
+              "RelativeToolTip": "GameDataBuilder\\Pages\\AttributesPage.xaml.cs",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAAwA0BAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T04:23:46.772Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AttributesView.cs",
+              "DocumentMoniker": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Views\\AttributesView.cs",
+              "RelativeDocumentMoniker": "GameDataBuilder\\Views\\AttributesView.cs",
+              "ToolTip": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Views\\AttributesView.cs",
+              "RelativeToolTip": "GameDataBuilder\\Views\\AttributesView.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAQwOwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-01T01:16:11.963Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 139,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AttributesPage.xaml",
+              "DocumentMoniker": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Pages\\AttributesPage.xaml",
+              "RelativeDocumentMoniker": "GameDataBuilder\\Pages\\AttributesPage.xaml",
+              "ToolTip": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Pages\\AttributesPage.xaml",
+              "RelativeToolTip": "GameDataBuilder\\Pages\\AttributesPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-08-31T20:39:17.217Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AttributeDetailPage.xaml",
+              "DocumentMoniker": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Pages\\AttributeDetailPage.xaml",
+              "RelativeDocumentMoniker": "GameDataBuilder\\Pages\\AttributeDetailPage.xaml",
+              "ToolTip": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Pages\\AttributeDetailPage.xaml",
+              "RelativeToolTip": "GameDataBuilder\\Pages\\AttributeDetailPage.xaml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACABAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-08-31T20:28:48.926Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AttributeTrackView.cs",
+              "DocumentMoniker": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Views\\AttributeTrackView.cs",
+              "RelativeDocumentMoniker": "GameDataBuilder\\Views\\AttributeTrackView.cs",
+              "ToolTip": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Views\\AttributeTrackView.cs",
+              "RelativeToolTip": "GameDataBuilder\\Views\\AttributeTrackView.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAAAwwK8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-01T01:24:26.423Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SearchFilter.cs",
+              "DocumentMoniker": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Controls\\SearchFilter.cs",
+              "RelativeDocumentMoniker": "GameDataBuilder\\Controls\\SearchFilter.cs",
+              "ToolTip": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Controls\\SearchFilter.cs",
+              "RelativeToolTip": "GameDataBuilder\\Controls\\SearchFilter.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAwwHMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-13T04:07:19.204Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainView.cs",
+              "DocumentMoniker": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Views\\MainView.cs",
+              "RelativeDocumentMoniker": "GameDataBuilder\\Views\\MainView.cs",
+              "ToolTip": "E:\\Documents\\GameDataBuilder\\GameDataBuilder\\Views\\MainView.cs",
+              "RelativeToolTip": "GameDataBuilder\\Views\\MainView.cs",
+              "ViewState": "AgIAAMYAAAAAAAAAAAAwwIwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-25T02:10:10.838Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "GameDataBuilder": {
+      "commandName": "Project",
+      "nativeDebugging": true,
+      "sqlDebugging": true
+    }
+  }
+}

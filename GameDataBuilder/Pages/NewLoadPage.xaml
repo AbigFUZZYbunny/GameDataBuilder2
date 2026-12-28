@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="GameDataBuilder.Pages.NewLoadPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GameDataBuilder.Pages"
+    xmlns:r="using:GameDataBuilder"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.Resources>
+        <CommandBarFlyout 
+            Placement="TopEdgeAlignedLeft"
+            x:Name="Validation_NewModName">
+            <AppBarElementContainer
+                    VerticalAlignment="Center">
+                <TextBlock 
+                    x:Name="TxtBox_ValidationTxt"
+                    Text="Validation Error" 
+                    Style="{StaticResource CaptionTextBlockStyle}" 
+                    Margin="10,0,10,0" 
+                    Foreground="IndianRed"
+                    VerticalAlignment="Center"/>
+            </AppBarElementContainer>
+            <AppBarToggleButton 
+                x:Name="Check_OverwriteNewMod" 
+                Icon="Cancel" Label="Overwrite" 
+                ToolTipService.ToolTip="Overwrite existing mod" 
+                Checked="Check_OverwriteNewMod_Checked"
+                Unchecked="Check_OverwriteNewMod_Unchecked" />
+            <AppBarButton 
+                Label="Append" Icon="Add" 
+                ToolTipService.ToolTip="Append to name" 
+                Click="Btn_AppendNewMod_Clicked" 
+                x:Name="Btn_AppendNewMod" />
+        </CommandBarFlyout>
+        <DataTemplate x:Key="LoadModContainerDataTemplate" x:DataType="r:SavedFileModel">
+            <ItemContainer AutomationProperties.Name="{x:Bind FilePath}" DataContext="{x:Bind}" DoubleTapped="LoadMod_DoubleTapped">
+                <Grid>
+                    <Image 
+                        Source="{x:Bind ThumbPath}" 
+                        Stretch="UniformToFill" 
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center" 
+                        MinWidth="70"/>
+                    <StackPanel 
+                        Orientation="Vertical" 
+                        Height="40" 
+                        VerticalAlignment="Bottom" 
+                        Padding="5,1,5,1" 
+                        Background="{ThemeResource SystemControlBackgroundBaseMediumBrush}" Opacity=".75">
+                        <TextBlock 
+                            Text="{x:Bind FileName}" 
+                            Foreground="{ThemeResource SystemControlForegroundAltHighBrush}"/>
+                    </StackPanel>
+                </Grid>
+            </ItemContainer>
+        </DataTemplate>
+    </Page.Resources>
+    <Grid
+        ColumnDefinitions="Auto, 1*">
+        <Grid
+            Padding="25,15,25,25" 
+            RowDefinitions="1*, Auto">
+            <StackPanel Orientation="Horizontal" Padding="0">
+                <StackPanel Orientation="Vertical" Width="300">
+                    <TextBlock 
+                    Text="Create New Mod" 
+                    Style="{StaticResource SubtitleTextBlockStyle}"
+                    Margin="0,10,0,20"/>
+                    <TextBox 
+                    x:Name="TxtBox_NewModName" 
+                    Header="Mod Name (Required):" 
+                    MinWidth="200" MaxLength="32" 
+                    Margin="0,0,0,15" 
+                    TextChanged="TxtBox_NewModName_TextChanged"
+                    KeyDown="mainView.validator.HandleGlobalInputs"/>
+                    <TextBox 
+                    x:Name="TxtBox_NewModDescription" 
+                    Header="Description:" 
+                    AutomationProperties.Name="multi-line TextBox"
+                    TextWrapping="Wrap" 
+                    AcceptsReturn="True" 
+                    IsSpellCheckEnabled="True"
+                    MinWidth="200" 
+                    Margin="0,0,0,15" />
+                    <!--NEED TO ADD A CHECKBOX LIST VIEW FOR AVAILABLE MODULES TO START WITH-->
+                    
+                </StackPanel>
+            </StackPanel>
+            <Button 
+                x:Name="Btn_CreateNewMod" 
+                Content="Create New Mod" 
+                Click="Btn_CreateNewMod_Clicked" 
+                IsEnabled="{x:Bind newLoadView.isValid, Mode=OneWay}" 
+                Grid.Row="1"
+                Margin="0,0,0,15" />
+        </Grid>
+        <Grid 
+            Padding="25,15,25,25" 
+            Grid.Column="1"
+            RowDefinitions="1*, Auto">
+            <ItemsView 
+                x:Name="View_LoadModNames"
+                HorizontalAlignment="Left"
+                SelectionMode="Extended"
+                ItemsSource="{x:Bind newLoadView.fileEntries, Mode=OneWay}"
+                ItemTemplate="{StaticResource LoadModContainerDataTemplate}"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                SelectionChanged="View_LoadModNames_SelectionChanged"
+                FocusDisengaged="View_LoadModNames_LostFocus">
+                <ItemsView.Layout>
+                    <LinedFlowLayout 
+                        ItemsStretch="Fill" 
+                        LineHeight="160"
+                        LineSpacing="5" 
+                        MinItemSpacing="5"/>
+                </ItemsView.Layout>
+            </ItemsView>
+            <StackPanel 
+                Orientation="Horizontal"
+                Grid.Row="1">
+                <Button 
+                    x:Name="Btn_DeleteSelectedMod" 
+                    Content="Delete Selected Mod" 
+                    Click="Btn_DeleteSelectedMod_Clicked" 
+                    Margin="0,0,15,15" IsEnabled="False" />
+                <Button 
+                    x:Name="Btn_LoadSelectedMod" 
+                    Content="Load Selected Mod" 
+                    Click="Btn_LoadSelectedMod_Clicked" 
+                    Margin="0,0,0,15" IsEnabled="False" />
+                <TextBlock 
+                    x:Name="Txt_Output_Debug" 
+                    Text="" 
+                    Visibility="Collapsed"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

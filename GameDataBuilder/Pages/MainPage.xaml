@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="GameDataBuilder.Pages.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ef="using:EFModeling.EntityProperties.FluentAPI.Required"
+    xmlns:mv="GameDataBuilder.Views.MainView"
+    xmlns:local="using:GameDataBuilder.Pages"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.Resources>
+        <DataTemplate
+                x:Key="CategoryMenuItemTemplate"
+                x:DataType="ef:StringDefModel">
+            <NavigationViewItem
+                Content="{x:Bind Name}"
+                ToolTipService.ToolTip="{x:Bind ToolTip}"/>
+        </DataTemplate>
+    </Page.Resources>
+    <Grid>
+        <Frame x:Name="BlankFrame" IsTabStop="True"/>
+        <NavigationView x:Name="NavMain"
+            IsSettingsVisible="False"
+            IsBackButtonVisible="Collapsed"
+            IsBackEnabled="False"
+            Header="{x:Bind mainView.modName, Mode=OneWay}"
+            AlwaysShowHeader="False"
+            PaneTitle="{x:Bind mainView.modName, Mode=OneWay}"
+            PaneDisplayMode="Auto"
+            OpenPaneLength="220"
+            ExpandedModeThresholdWidth="1500"
+            SelectionFollowsFocus="Enabled"
+            IsTabStop="False"
+            Collapsed="NavMainFooterControl_Collapsed"
+            Expanding="NavMainFooterControl_Expanding"
+            Loaded="NavMain_Loaded"
+            ItemInvoked="NavMain_ItemInvoked">
+            <NavigationView.MenuItems>
+                <NavigationViewItem 
+                    x:Name="AttributeNavigationViewItem" 
+                    IsEnabled="false" 
+                    Content="Attributes" 
+                    Tag="GameDataBuilder.Pages.AttributesPage" 
+                    Icon="Tag" 
+                    ToolTipService.ToolTip="Assigned to Entities, holds values and provides modifiers based on triggers and value level. Resources, Traits, Stats, Skills, Masteries, Relations, etc..." >
+                    
+                </NavigationViewItem>
+                <NavigationViewItem 
+                    IsEnabled="false" 
+                    Content="Modifiers" 
+                    Tag="GameDataBuilder.Pages.ModifiersPage" 
+                    Icon="Library" 
+                    ToolTipService.ToolTip="Modifiers change attribute values" >
+                    
+                </NavigationViewItem>
+                <NavigationViewItem 
+                    IsEnabled="false" 
+                    Content="Triggers" 
+                    Tag="GameDataBuilder.Pages.TriggersPage" 
+                    Icon="Link" 
+                    ToolTipService.ToolTip="Triggers determine if something is true or false, or returns scope that satisfies conditions" >
+                
+                </NavigationViewItem>
+                <NavigationViewItem 
+                    x:Name="EntityNavigationViewItem" 
+                    IsEnabled="false" 
+                    Content="Entities" 
+                    Tag="GameDataBuilder.Pages.Entities" 
+                    Icon="ContactInfo" 
+                    ToolTipService.ToolTip="Entities are anything physicalized in the world. Characters, Creatures, Items, Plants, Ground, Groups, etc..." >
+
+                </NavigationViewItem>
+                <NavigationViewItem 
+                    IsEnabled="false" 
+                    Content="Actions" 
+                    Tag="GameDataBuilder.Pages.Actions" 
+                    Icon="Tag" 
+                    ToolTipService.ToolTip="Actions represent action performed, including any required Animation States, Sounds, and requirements to trigger">
+                    
+                </NavigationViewItem>
+                <NavigationViewItem 
+                    IsEnabled="false" 
+                    Content="Events" 
+                    Tag="GameDataBuilder.Pages.Events" 
+                    Icon="Message" 
+                    ToolTipService.ToolTip="Events, quests, dialogue">
+                    
+                </NavigationViewItem>
+                <NavigationViewItem 
+                    IsEnabled="false" 
+                    Content="World" 
+                    Icon="World" 
+                    ToolTipService.ToolTip="Build the World" SelectsOnInvoked="False" >
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem 
+                            Content="Material" 
+                            Tag="GameDataBuilder.Pages.Materials" 
+                            Icon="Stop" 
+                            ToolTipService.ToolTip="Materials used for physics calculations" />
+                        <NavigationViewItem 
+                            Content="Biome" 
+                            Tag="GameDataBuilder.Pages.Biomes" 
+                            Icon="FullScreen" 
+                            ToolTipService.ToolTip="World biomes which control environment" />
+                        <NavigationViewItem 
+                            Content="Sky" 
+                            Tag="GameDataBuilder.Pages.Skies" 
+                            Icon="Crop" 
+                            ToolTipService.ToolTip="Sky, Sun, Moon, Stars, etc..." />
+                        <NavigationViewItem 
+                            Content="Maps" 
+                            Tag="GameDataBuilder.Pages.Maps" 
+                            Icon="Map" 
+                            ToolTipService.ToolTip="Terrain height maps and chunks" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+                <NavigationViewItem 
+                    IsEnabled="false" 
+                    Content="GFX" 
+                    Icon="Pictures" 
+                    ToolTipService.ToolTip="UI and Mesh elements" 
+                    SelectsOnInvoked="False" >
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem 
+                            Content="Icons" 
+                            Tag="GameDataBuilder.Pages.Icons" 
+                            Icon="Stop" 
+                            ToolTipService.ToolTip="Icons used in UI reference" />
+                        <NavigationViewItem 
+                            Content="Backgrounds" 
+                            Tag="GameDataBuilder.Pages.Backgrounds" 
+                            Icon="FullScreen" 
+                            ToolTipService.ToolTip="Backgrounds used in UI frames" />
+                        <NavigationViewItem 
+                            Content="Frames" 
+                            Tag="GameDataBuilder.Pages.Frames" 
+                            Icon="Crop" 
+                            ToolTipService.ToolTip="Top, Side, Corner frame elements for slicing" />
+                        <NavigationViewItem 
+                            Content="Meshes" 
+                            Tag="GameDataBuilder.Pages.Meshes" 
+                            Icon="Globe"
+                            ToolTipService.ToolTip="Meshes and morph definitions" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+                <NavigationViewItem 
+                    IsEnabled="false" 
+                    Content="Sounds" 
+                    Tag="GameDataBuilder.Pages.Sounds" 
+                    Icon="Audio" 
+                    ToolTipService.ToolTip="Sounds" />
+                <NavigationViewItem 
+                    IsEnabled="false" 
+                    Content="Mod Settings" 
+                    Icon="Setting" 
+                    ToolTipService.ToolTip="Settings for the open Mod" 
+                    SelectsOnInvoked="False" >
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem 
+                            Content="Localizations" 
+                            Tag="GameDataBuilder.Pages.Localizations" 
+                            Icon="FontSize" 
+                            ToolTipService.ToolTip="Localizations and Translations for UI Text" />
+                        <NavigationViewItem 
+                            Content="Defines" 
+                            Tag="GameDataBuilder.Pages.Defines" 
+                            Icon="AllApps" 
+                            ToolTipService.ToolTip="Definitions used as ENUM values for type separation" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem 
+                    x:Name="NavMainFooterNavigationViewItem" 
+                    Content="Settings" 
+                    Icon="Setting" 
+                    ToolTipService.ToolTip="New, Open, Export, Import App Settings" 
+                    SelectsOnInvoked="False" >
+                    <NavigationViewItem.MenuItems>
+                        <NavigationViewItem 
+                            Content="New" 
+                            Tag="GameDataBuilder.Pages.NewLoadPage" 
+                            Icon="Add" />
+                        <NavigationViewItem 
+                            Content="Open" 
+                            Tag="GameDataBuilder.Pages.NewLoadPage" 
+                            Icon="OpenFile" />
+                        <NavigationViewItem 
+                            Content="Export" 
+                            Tag="GameDataBuilder.Pages.ExportModPage" 
+                            Icon="Next" />
+                        <NavigationViewItem
+                            Content="Import" 
+                            Tag="GameDataBuilder.Pages.ImportModPage" 
+                            Icon="Previous" />
+                        <NavigationViewItem 
+                            Content="App Settings" 
+                            Tag="GameDataBuilder.Pages.AppSettingsPage" 
+                            Icon="Setting" />
+                    </NavigationViewItem.MenuItems>
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
+            <Frame x:Name="ContentFrameMain" />
+        </NavigationView>
+    </Grid>
+</Page>

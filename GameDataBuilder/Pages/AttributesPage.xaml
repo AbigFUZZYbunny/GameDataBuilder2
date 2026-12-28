@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="GameDataBuilder.Pages.AttributesPage"
+    xmlns:app="using:GameDataBuilder"
+    xmlns:ef="using:EFModeling.EntityProperties.FluentAPI.Required"
+    xmlns:cont="using:GameDataBuilder.Controls"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GameDataBuilder.Pages"
+    xmlns:views="using:GameDataBuilder.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:interact="using:Microsoft.Xaml.Interactivity"
+    xmlns:behavior="using:CommunityToolkit.WinUI.Behaviors"
+    mc:Ignorable="d"
+    NavigationCacheMode="Enabled"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.Resources>
+        <CommandBarFlyout 
+            Placement="Right" 
+            x:Name="AttributeInListFlyout"
+            AlwaysExpanded="True">
+            <AppBarButton                     
+                Label="Open" 
+                Icon="OpenFile" 
+                ToolTipService.ToolTip="Open Attribute"
+                Click="Fly_OpenAttribute_Clicked" Margin="0" Padding="0"/>
+            <AppBarButton 
+                Label="Duplicate" 
+                Icon="Copy" 
+                ToolTipService.ToolTip="Duplicate Attribute" 
+                Click="Fly_CopyAttribute_Clicked" Margin="0" Padding="0"/>
+            <AppBarButton 
+                Label="Delete" 
+                Icon="Delete" 
+                ToolTipService.ToolTip="Delete Attribute" 
+                Margin="0" Padding="0"/>
+        </CommandBarFlyout>
+        <DataTemplate 
+            x:Key="AttributeTypeItemDataTemplate" 
+            x:DataType="local:AttributeTreeItem">
+            <TreeViewItem 
+                AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
+                ItemsSource="{x:Bind children, Mode=OneWay}" 
+                IsExpanded="True">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{x:Bind Name, Mode=OneWay}" />
+                </StackPanel>
+            </TreeViewItem>
+        </DataTemplate>
+        <DataTemplate x:Key="AttributeItemDataTemplate"
+                      x:DataType="local:AttributeTreeItem">
+            <TreeViewItem AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
+                          ContextFlyout="{StaticResource AttributeInListFlyout}"
+                          ItemsSource="{x:Bind children, Mode=TwoWay}"
+                          IsExpanded="True">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{x:Bind Name, Mode=OneWay}" />
+                </StackPanel>
+            </TreeViewItem>
+        </DataTemplate>
+        <DataTemplate 
+            x:Key="AttributeGroupAttributeDataTemplate" 
+            x:DataType="local:AttributeTreeItem">
+            <TreeViewItem 
+                AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
+                ContextFlyout="{StaticResource AttributeInListFlyout}"
+                ItemsSource="{x:Bind children, Mode=TwoWay}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{x:Bind Name, Mode=OneWay}" 
+                               Foreground="DarkOliveGreen"/>
+                </StackPanel>
+            </TreeViewItem>
+        </DataTemplate>
+        <DataTemplate 
+            x:Key="Popup_Attribute_WarningPop"
+            x:DataType="views:ErrorObject">
+            <Popup VerticalOffset="0" HorizontalOffset="10" IsLightDismissEnabled="False">
+                <InfoBadge x:Name="Txt_AttributeWarning" 
+               Background="Red" >
+                    <InfoBadge.IconSource>
+                        <FontIconSource FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xF13C;" />
+                    </InfoBadge.IconSource>
+                </InfoBadge>
+            </Popup>
+        </DataTemplate>
+        <!-- Attribute List Filter Flyout -->
+        <local:ExplorerItemTemplateSelector
+            x:Key="ExplorerItemTemplateSelector"
+            AttributeTypeItemTemplate ="{StaticResource AttributeTypeItemDataTemplate}"
+            AttributeItemTemplate ="{StaticResource AttributeItemDataTemplate}"/>
+    </Page.Resources>
+    <Grid>
+        <SplitView 
+            x:Name="splitView" 
+            PaneBackground="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
+            IsPaneOpen="True" 
+            OpenPaneLength="200" 
+            CompactPaneLength="48" 
+            DisplayMode="Inline"
+            Grid.Row="1">
+            <SplitView.Pane>
+                <Grid Width="200">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="1*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="ATTRIBUTES"
+                               Style="{StaticResource SubtitleTextBlockStyle}"
+                               Margin="15,10,0,5"
+                               Grid.Row="0" />
+                    <StackPanel Orientation="Horizontal"
+                                Grid.Row="1">
+                        <TextBox x:Name="TxtBox_FilterListByName"
+                                 Width="150"
+                                 Margin="10,0,0,0"
+                                 Text="{x:Bind attributesView.attributeListFilter.filterTxt, Mode=TwoWay}"
+                                 TextChanged="Txt_AttributeListTextFilter_Changed"
+                                 HorizontalAlignment="Left"
+                                 PlaceholderText="Filter List" />
+                        <ToggleButton x:Name="Btn_AttributeListFilter"
+                                      Width="32"
+                                      Height="32"
+                                      Padding="0"
+                                      Checked="Btn_AttributeListFilter_Checked"
+                                      Unchecked="Btn_AttributeListFilter_Unchecked">
+                            <!--
+                            <ToggleButton.ContextFlyout>
+                                <Flyout x:Name="AttributeContextFlyout"
+                                        Placement="RightEdgeAlignedTop"
+                                        Closed="AttListFlyoutClosed">
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel Orientation="Vertical"
+                                                    Width="120"
+                                                    Margin="0,0,5,0">
+                                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}"
+                                                       Text="Types"
+                                                       VerticalAlignment="Center"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,0,0,5" />
+                                            <ListBox x:Name="ListBox_TypeFilter"
+                                                     ItemsSource="{x:Bind mainPage.mainView.attTypeDefs, Mode=OneWay}"
+                                                     DisplayMemberPath="Name"
+                                                     SelectionMode="Multiple"
+                                                     SelectionChanged="FilterList_SelectChanged"
+                                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                                     ScrollViewer.VerticalScrollMode="Auto"
+                                                     ScrollViewer.HorizontalScrollMode="Disabled"
+                                                     Height="200" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Vertical"
+                                                    Width="120">
+                                            <TextBlock Style="{ThemeResource CaptionTextBlockStyle}"
+                                                       Text="Modules"
+                                                       VerticalAlignment="Center"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,0,0,5" />
+                                            <ListBox x:Name="ListBox_ContFilter"
+                                                     ItemsSource="{x:Bind mainPage.mainView.modules, Mode=OneWay}"
+                                                     DisplayMemberPath="Name"
+                                                     SelectionMode="Multiple"
+                                                     SelectionChanged="FilterList_SelectChanged"
+                                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                                     ScrollViewer.VerticalScrollMode="Auto"
+                                                     ScrollViewer.HorizontalScrollMode="Disabled"
+                                                     Height="200" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Flyout>
+                            </ToggleButton.ContextFlyout>-->
+                            <SymbolIcon Symbol="Filter"
+                                        Width="20"
+                                        Height="20"
+                                        Margin="0" />
+                        </ToggleButton>
+                        <Popup x:Name="AttributeContextPopup"
+                               Closed="AttListFlyoutClosed"
+                               IsOpen="{x:Bind attributesView.isShowFilter, Mode=OneWay}">
+                            <Border Padding="5"
+                                    CornerRadius="{StaticResource OverlayCornerRadius}"
+                                    BorderThickness="1"
+                                    BorderBrush="{ThemeResource ControlElevationBorderBrush}"
+                                    Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}">
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Vertical"
+                                                Width="120"
+                                                Margin="0,0,5,0">
+                                        <TextBlock Style="{ThemeResource CaptionTextBlockStyle}"
+                                                   Text="Types"
+                                                   VerticalAlignment="Center"
+                                                   HorizontalAlignment="Center"
+                                                   Margin="0,0,0,5" />
+                                        <ListBox x:Name="ListBox_TypeFilter"
+                                                 ItemsSource="{x:Bind mainPage.mainView.attTypeDefs, Mode=OneWay}"
+                                                 DisplayMemberPath="Name"
+                                                 SelectionMode="Multiple"
+                                                 SelectionChanged="FilterList_SelectChanged"
+                                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                                 ScrollViewer.VerticalScrollMode="Auto"
+                                                 ScrollViewer.HorizontalScrollMode="Disabled"
+                                                 Height="200" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Vertical"
+                                                Width="120">
+                                        <TextBlock Style="{ThemeResource CaptionTextBlockStyle}"
+                                                   Text="Modules"
+                                                   VerticalAlignment="Center"
+                                                   HorizontalAlignment="Center"
+                                                   Margin="0,0,0,5" />
+                                        <ListBox x:Name="ListBox_ContFilter"
+                                                 ItemsSource="{x:Bind mainPage.mainView.modules, Mode=OneWay}"
+                                                 DisplayMemberPath="Name"
+                                                 SelectionMode="Multiple"
+                                                 SelectionChanged="FilterList_SelectChanged"
+                                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                                 ScrollViewer.VerticalScrollMode="Auto"
+                                                 ScrollViewer.HorizontalScrollMode="Disabled"
+                                                 Height="200" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </StackPanel>
+                    <Grid x:Name="AttListSearchNameFilterChecks"
+                          Visibility="{x:Bind attributesView.showFilterVisibility, Mode=OneWay}"
+                          Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <ToggleButton x:Name="Btn_SearchAliasFilter"
+                                      HorizontalAlignment="Stretch"
+                                      Content="Alias"
+                                      Grid.Column="0"
+                                      Margin="10,2,1,2"
+                                      IsChecked="{x:Bind attributesView.attributeListFilter.searchAlias}" />
+                        <ToggleButton x:Name="Btn_SearchTagFilter"
+                                      HorizontalAlignment="Stretch"
+                                      Content="Tags"
+                                      Grid.Column="1"
+                                      Margin="1,2,10,2"
+                                      IsChecked="{x:Bind attributesView.attributeListFilter.searchTags}" />
+                    </Grid>
+                    <Button x:Name="Btn_AttributeListClearFilter"
+                            Width="180"
+                            Margin="10,0,0,0"
+                            Click="Btn_AttributeListClearFilter_Click"
+                            Content="Clear Filters"
+                            Visibility="{x:Bind attributesView.attributeListFilter.clearFilterVisibility, Mode=OneWay}"
+                            Grid.Row="3" />
+                    <TreeView x:Name="AttributeList"
+                              AllowDrop="False"
+                              ContextRequested="ShowMenu"
+                              ItemsSource="{x:Bind attributesView.nodeItems, Mode=OneWay}"
+                              ScrollViewer.VerticalScrollBarVisibility="Auto"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                              SelectionMode="Single"
+                              DoubleTapped="AttributeList_DoubleTap"
+                              CanDrag="False"
+                              ItemTemplateSelector="{StaticResource ExplorerItemTemplateSelector}"
+                              Margin="0,5,0,5"
+                              Grid.Row="4" />
+                    <Button x:Name="Btn_AttributeTrackList"
+                            Width="180"
+                            Margin="10,10,10,10"
+                            Content="Attribute Tracks"
+                            Grid.Row="5" />                    
+                </Grid>
+            </SplitView.Pane>
+            <TabView 
+                Grid.Column="1"
+                x:Name="TabView_AttributeDetail" 
+                AddTabButtonClick="TabView_AddButtonClick" 
+                TabCloseRequested="TabView_TabCloseRequested" 
+                VerticalAlignment="Stretch"
+                TabItemsSource="{x:Bind attributesView.openAttributeTabs, Mode=TwoWay}"
+                SelectionChanged="TabView_SelectionChanged">
+                <TabView.TabItemTemplate>
+                    <DataTemplate x:DataType="views:AttributeDetailView">
+                        <TabViewItem Content="{x:Bind frame}">
+                            <TabViewItem.HeaderTemplate>
+                                <DataTemplate x:DataType="views:AttributeDetailView">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{x:Bind attribute.Name, Mode=OneWay}"/>
+                                        <InfoBadge x:Name="Txt_AttributeWarning" 
+                                                   Background="Red" 
+                                                   ToolTipService.ToolTip="Error Saving Attribute"
+                                                   Visibility="{x:Bind errorVisibility, Mode=OneWay}"
+                                                   Margin="10,0,0,0">
+                                            <InfoBadge.IconSource>
+                                                <FontIconSource FontFamily="{StaticResource SymbolThemeFontFamily}" Glyph="&#xF13C;" />
+                                            </InfoBadge.IconSource>
+                                        </InfoBadge>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </TabViewItem.HeaderTemplate>
+                        </TabViewItem>
+                    </DataTemplate>
+                </TabView.TabItemTemplate>
+            </TabView>
+        </SplitView>
+    </Grid>
+</Page>
